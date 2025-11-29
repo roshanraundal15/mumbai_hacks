@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium Fintech Design System - FinTrack */
+@layer base {
+  :root {
+    /* Base colors - Deep navy foundation */
+    --background: 222 47% 7%;
+    --foreground: 210 40% 98%;
+
+    /* Card with glassmorphism */
+    --card: 222 44% 12%;
+    --card-foreground: 210 40% 98%;
+    --card-glass: 222 44% 12% / 0.5;
+
+    --popover: 222 44% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Primary - Vibrant neon cyan for CTAs */
+    --primary: 189 97% 55%;
+    --primary-foreground: 222 47% 7%;
+    --primary-glow: 189 97% 65%;
+
+    /* Secondary - Indigo accent */
+    --secondary: 244 58% 51%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted - Subtle backgrounds */
+    --muted: 222 40% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Accent - Violet highlights */
+    --accent: 271 81% 56%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 40% 20%;
+    --input: 222 40% 18%;
+    --ring: 189 97% 55%;
+
+    --radius: 1rem;
+
+    /* Gradient stops */
+    --gradient-from: 222 47% 7%;
+    --gradient-via: 244 58% 20%;
+    --gradient-to: 271 81% 25%;
+
+    /* Glass effect */
+    --glass-border: 210 40% 98% / 0.1;
+    --glass-bg: 222 44% 12% / 0.4;
+
+    /* Shadows */
+    --shadow-glow: 0 0 80px hsl(189 97% 55% / 0.3);
+    --shadow-card: 0 20px 60px hsl(222 47% 7% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-card);
+  }
+
+  .gradient-bg {
+    background: linear-gradient(135deg, 
+      hsl(var(--gradient-from)) 0%, 
+      hsl(var(--gradient-via)) 50%, 
+      hsl(var(--gradient-to)) 100%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, 
+      hsl(var(--primary)) 0%, 
+      hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 40px hsl(var(--primary) / 0.5);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 40px hsl(var(--accent) / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}

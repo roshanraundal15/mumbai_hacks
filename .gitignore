@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+pnpm-lock.yaml
+yarn.lock
+
+# builds
+dist/
+build/
+.vite/
+
+# env / secrets
+.env
+.env.local
+.env.*
