@@ -1,114 +1,89 @@
-🚀 FINTRACK — AI-Powered Personal Finance Management Platform
+# FinTrack
 
-FINTRACK is a full-stack, AI-driven personal finance platform developed during the Mumbai Hacks hackathon to help individuals gain deep insights into their income, expenses, and savings behavior. The system combines data ingestion, machine learning–based categorization, analytics dashboards, and intelligent financial coaching to provide a comprehensive money management solution.
+A personal finance tool that analyses bank and UPI transactions, flags unusual spending, suggests a budget and answers money questions in a chat.
 
-The platform supports multiple income types (salaried, gig, freelance) and allows users to upload transaction data from digital wallets, payment apps, and banks in CSV or PDF formats. Users can also manually enter cash transactions, ensuring complete financial tracking across all spending channels.
+Built for the MumbaiHacks 2025 agentic AI hackathon.
 
-👤 User Workflow
-1. Onboarding
+## What it does
 
-Users create an account using email and password, set up their profile, and specify monthly income along with income type. This information is used to personalize analytics and recommendations.
+**Spending analysis** (`hello/`)
+- Reads transactions from a CSV file that you upload.
+- Shows income, expenses, savings rate and top spending categories.
+- Flags unusual expenses with an Isolation Forest model and groups categories by spend with K-Means.
+- Suggests a monthly budget, savings actions and a savings goal.
 
-2. Data Ingestion
+**Finance chat** (`FinChat/`)
+- Answers money questions through an Express API that calls Groq, and tries other models if one fails.
 
-Users upload transaction statements from services such as PhonePe, GPay, PayTM, PayPal, or banks. The system parses CSV/PDF files and extracts structured transaction data. Manual entry forms allow logging of cash expenses.
+**Mutual funds** (`mutual-funds-ui/`)
+- Browses a sample list of funds and projects SIP returns with a calculator.
 
-3. Intelligent Categorization
+**Landing page** (`fincoach/`)
+- Introduces the product and links to the three apps.
 
-Transactions are automatically categorized using a hybrid approach combining rule-based logic and machine learning models. Low-confidence predictions are flagged for user review, allowing corrections that improve future accuracy.
+## Built with
 
-4. Dashboard & Analytics
+Python, Streamlit, pandas, scikit-learn, Plotly, Node.js, Express, Groq, React, TypeScript, Vite, Tailwind CSS
 
-Users access a comprehensive dashboard displaying:
+## Run it locally
 
-Filterable transaction tables
+You need Python, Node.js and a [Groq API key](https://console.groq.com/keys) for the chat.
 
-Category-wise spending breakdown (pie/bar charts)
+```bash
+git clone https://github.com/roshanraundal15/mumbai_hacks.git
+cd mumbai_hacks
+```
 
-Monthly trends and comparisons
+Spending analysis, on `http://localhost:8501`:
 
-Income vs. expense summaries
+```bash
+cd hello
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-Budget tracking insights
+Mutual funds, on `http://localhost:5174`:
 
-5. AI Coaching & Recommendations
+```bash
+cd mutual-funds-ui
+npm install
+npm run dev
+```
 
-FINTRACK delivers personalized financial insights and alerts, such as:
+Finance chat. Start the backend first, because the chat page expects it on port 5173. Vite then prints the address of the chat page.
 
-Overspending detection relative to past behavior or peers
+```bash
+cd FinChat/backend
+npm install
+echo "GROQ_API_KEY=your_key" > .env
+npm start
 
-Budget warnings when thresholds are exceeded
+# in another terminal
+cd FinChat/frontend
+npm install
+npm run dev
+```
 
-Savings and investment suggestions (e.g., SIP projections)
+Landing page, on `http://localhost:8080`:
 
-Goal tracking for long-term financial planning
+```bash
+cd fincoach
+npm install
+npm run dev
+```
 
-6. Continuous Learning
+## CSV format
 
-User confirmations and corrections are fed back into the system to refine categorization accuracy and recommendation quality over time.
+The analysis needs the columns `Date`, `Amount`, `Category` and `Transaction_Type` (credit or debit). It also reads `Reason` and `Time` if they are present. For example:
 
-7. Feedback Loop
+```csv
+Date,Amount,Category,Reason,Transaction_Type
+01/11/2025,60000,Income,Salary,Credit
+03/11/2025,850,Food & Groceries,Weekly shop,Debit
+```
 
-Users can provide feedback on suggestions, enabling adaptive personalization and improved decision support.
+## Known gaps
 
-🛠️ Admin Workflow
-
-Administrators manage system configuration, data pipelines, and model performance:
-
-Setup and maintenance of MySQL databases
-
-Monitoring user onboarding and support requests
-
-Oversight of data ingestion pipelines
-
-Tracking categorization accuracy and anomaly detection
-
-Periodic retraining of ML models using validated user data
-
-API health monitoring and performance optimization
-
-Security and privacy compliance management
-
-Deployment of new features and UI/UX improvements
-
-Generation of system-wide analytics and reports
-
-🤖 AI & Data Intelligence
-
-FINTRACK incorporates machine learning for:
-
-Automated transaction classification
-
-Spending pattern analysis
-
-Anomaly detection
-
-Personalized recommendation generation
-
-Behavioral trend modeling
-
-The system improves continuously through supervised feedback from users.
-
-💻 System Architecture
-
-The platform follows a modular full-stack architecture:
-
-Frontend: React / Next.js for responsive UI and dashboards
-
-Backend: Node.js / Express for APIs and business logic
-
-Database: MySQL for structured data storage
-
-ML Services: Python modules for categorization and analytics
-
-Data Pipeline: Supports batch uploads and real-time processing
-
-🎯 Key Highlights
-
-✔ AI-powered financial insights and coaching
-✔ Multi-source transaction ingestion
-✔ Interactive analytics dashboards
-✔ Continuous learning system
-✔ Full-stack production-style architecture
-✔ Rapid development under hackathon constraints
-✔ Real-world applicability for personal finance management
+- `hello/sample_data.csv` is empty, so the app's sample data button does not work yet.
+- Transactions come from a CSV upload. This repository has no database, user accounts or PDF import.
+- Fund details are sample data, and the calculator assumes a 12% yearly return. This is not financial advice.
